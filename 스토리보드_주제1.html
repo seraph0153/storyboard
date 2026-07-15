@@ -1,0 +1,348 @@
+<style>
+  :root{
+    --bg:#f6f7f9; --panel:#ffffff; --ink:#1a1d23; --muted:#5b6472; --line:#e4e7ec;
+    --accent:#2f6df6; --chip:#eef2ff; --chipink:#2f4bb0;
+    --intro:#8a6d3b; --introbg:#fbf3e2;
+    --s1:#1f7a5c; --s1bg:#e6f5ee;   /* 도입 */
+    --s2:#2f6df6; --s2bg:#e8f0ff;   /* 개념 */
+    --s3:#a8531f; --s3bg:#fbeee2;   /* 사례 */
+    --s4:#7a3fb0; --s4bg:#f2e9fb;   /* 실습 */
+    --s5:#b02f6a; --s5bg:#fbe6f0;   /* 정리 */
+    --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.1);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0f1218; --panel:#171b22; --ink:#e8eaed; --muted:#9aa4b2; --line:#2a2f3a;
+      --accent:#6f9bff; --chip:#1c2740; --chipink:#a9c2ff;
+      --intro:#d6b168; --introbg:#2a2314;
+      --s1:#5fd3a6; --s1bg:#12271f; --s2:#89b0ff; --s2bg:#122036;
+      --s3:#e0a06a; --s3bg:#2a1c11; --s4:#c79cf0; --s4bg:#211430; --s5:#f08bb6; --s5bg:#2c1320;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 2px 6px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1218; --panel:#171b22; --ink:#e8eaed; --muted:#9aa4b2; --line:#2a2f3a;
+    --accent:#6f9bff; --chip:#1c2740; --chipink:#a9c2ff;
+    --intro:#d6b168; --introbg:#2a2314;
+    --s1:#5fd3a6; --s1bg:#12271f; --s2:#89b0ff; --s2bg:#122036;
+    --s3:#e0a06a; --s3bg:#2a1c11; --s4:#c79cf0; --s4bg:#211430; --s5:#f08bb6; --s5bg:#2c1320;
+  }
+  :root[data-theme="light"]{
+    --bg:#f6f7f9; --panel:#ffffff; --ink:#1a1d23; --muted:#5b6472; --line:#e4e7ec;
+    --accent:#2f6df6; --chip:#eef2ff; --chipink:#2f4bb0;
+    --intro:#8a6d3b; --introbg:#fbf3e2;
+    --s1:#1f7a5c; --s1bg:#e6f5ee; --s2:#2f6df6; --s2bg:#e8f0ff;
+    --s3:#a8531f; --s3bg:#fbeee2; --s4:#7a3fb0; --s4bg:#f2e9fb; --s5:#b02f6a; --s5bg:#fbe6f0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","맑은 고딕","Malgun Gothic",system-ui,-apple-system,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 64px}
+  header.hero{background:linear-gradient(135deg,var(--accent),#153a99);color:#fff;
+    border-radius:16px;padding:26px 28px;box-shadow:var(--shadow)}
+  @media (prefers-color-scheme:dark){header.hero{background:linear-gradient(135deg,#22407e,#0f1f45)}}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:700}
+  h1{margin:8px 0 6px;font-size:26px;line-height:1.25;font-weight:800}
+  .subtitle{opacity:.92;font-size:15px;margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.25);
+    padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:600}
+  section{margin-top:28px}
+  h2{font-size:18px;font-weight:800;margin:0 0 12px;display:flex;align-items:center;gap:9px}
+  h2 .bar{width:5px;height:19px;border-radius:3px;background:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 16px;box-shadow:var(--shadow)}
+  .card .lab{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+  .card .big{font-size:15px;font-weight:700;margin-top:3px}
+  .card p{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+  .obj{display:flex;gap:11px;align-items:flex-start}
+  .obj .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--chip);color:var(--chipink);
+    display:grid;place-items:center;font-weight:800;font-size:13px}
+  .obj .t{font-size:14px}
+  /* timeline */
+  .timeline{display:flex;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);font-size:12px}
+  .timeline div{padding:9px 6px;text-align:center;color:#fff;font-weight:700;white-space:nowrap}
+  .tl-intro{background:var(--intro)} .tl1{background:var(--s1)} .tl2{background:var(--s2)}
+  .tl3{background:var(--s3)} .tl4{background:var(--s4)} .tl5{background:var(--s5)}
+  /* stage block */
+  .stage{margin-top:22px}
+  .stage-head{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+  .badge{font-size:12.5px;font-weight:800;color:#fff;padding:3px 11px;border-radius:8px}
+  .stage-meta{font-size:12.5px;color:var(--muted)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;min-width:900px;background:var(--panel);font-size:13px}
+  thead th{background:var(--panel);position:sticky;top:0;text-align:left;font-size:11.5px;
+    letter-spacing:.03em;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:2px solid var(--line)}
+  td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  .cut{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .time{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:600}
+  .vis{width:24%} .script{width:30%} .cap{width:16%} .note{width:16%}
+  .script{color:var(--ink)}
+  .cap span,.note span{display:inline-block}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin:0 4px 4px 0}
+  .k-bgm{background:var(--chip);color:var(--chipink)}
+  .k-cg{background:var(--s2bg);color:var(--s2)}
+  .k-broll{background:var(--s3bg);color:var(--s3)}
+  .k-rec{background:var(--s4bg);color:var(--s4)}
+  .k-mot{background:var(--s5bg);color:var(--s5)}
+  .osd{font-weight:700;color:var(--ink)}
+  .muted{color:var(--muted)}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--muted)}
+  .legend b{color:var(--ink)}
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  .note-list{margin:0;padding-left:18px} .note-list li{margin:4px 0;font-size:13px}
+  @media(max-width:640px){h1{font-size:21px}.wrap{padding:16px 12px 48px}}
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">공통 직업기초역량 · 온라인 콘텐츠 스토리보드</div>
+    <h1>【주제 1】 AI 시대 취업트렌드<br>Ch.1 — “AI가 바꾼 채용의 판, 무엇을 준비할 것인가”</h1>
+    <p class="subtitle">마이크로 챕터 스토리보드 (컷 단위) · 5단계 교수학습 흐름(Learning Loop) 적용</p>
+    <div class="chips">
+      <span class="chip">⏱ 러닝타임 약 10분 (9:52)</span>
+      <span class="chip">🎞 Full HD 1920×1080 · MP4</span>
+      <span class="chip">🧩 마이크로 챕터(8~12분) 완결형</span>
+      <span class="chip">👥 대상: 재학생 취준형 / 청년 구직형</span>
+      <span class="chip">📝 국문 SRT 자막 전편 적용</span>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="bar"></span>학습 목표 (Learning Objectives)</h2>
+    <div class="grid">
+      <div class="card"><div class="obj"><div class="n">1</div><div class="t">채용 시장의 <b>디지털 전환(DX)</b> 흐름과 AI 도입 배경을 설명할 수 있다.</div></div></div>
+      <div class="card"><div class="obj"><div class="n">2</div><div class="t"><b>AI 서류검수(ATS)</b>의 작동 원리를 이해하고, 통과 가능한 서류의 조건을 파악한다.</div></div></div>
+      <div class="card"><div class="obj"><div class="n">3</div><div class="t"><b>AI 역량검사·AI 면접</b> 등 신규 전형의 유형을 구분하고 대비 전략을 세운다.</div></div></div>
+      <div class="card"><div class="obj"><div class="n">4</div><div class="t">무료 도구로 <b>내 이력서를 AI 관점에서 점검</b>하는 방법을 실습으로 익힌다.</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="bar"></span>타임라인 구성 (5단계 Learning Loop)</h2>
+    <div class="timeline">
+      <div class="tl-intro" style="flex:0.8">인트로 0:08</div>
+      <div class="tl1" style="flex:9">도입·훅 1:32</div>
+      <div class="tl2" style="flex:21">개념 3:30</div>
+      <div class="tl3" style="flex:9">사례 1:30</div>
+      <div class="tl4" style="flex:12">실습 2:00</div>
+      <div class="tl5" style="flex:4.5">정리·CTA 0:42</div>
+      <div class="tl-intro" style="flex:0.8">아웃트로 0:08</div>
+    </div>
+    <p class="muted" style="font-size:12.5px;margin-top:8px">※ 보고서 교수설계 비율 준수 — 개념 이론 요약 30% · 사례 B-roll 10% · 실습(툴 실연) 중심 구성. 챕터 종료 시 LMS 퀴즈/과제 연계(CTA).</p>
+  </section>
+
+  <!-- ============ 인트로 ============ -->
+  <div class="stage">
+    <div class="stage-head"><span class="badge" style="background:var(--intro)">인트로</span>
+      <span class="stage-meta">공통 템플릿(5~10초) · 전 챕터 동일 삽입</span></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th class="cut">컷</th><th class="time">시간</th><th class="vis">화면 구성 · 비주얼</th><th class="script">나레이션 · 대본</th><th class="cap">자막 · 온스크린</th><th class="note">연출 · CG · BGM</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cut">INT-1</td><td class="time">0:00–0:08<br>(8s)</td>
+          <td class="vis">브랜드 로고 모션 → 시리즈 타이틀 등장. 배경은 딥블루 그라디언트 + 데이터 파티클 모션.</td>
+          <td class="script"><span class="muted">(나레이션 없음 — 시그니처 사운드)</span></td>
+          <td class="cap"><span class="osd">AI 시대 취업역량 시리즈</span><br><span class="muted">주제 1. AI 시대 취업트렌드</span></td>
+          <td class="note"><span class="tag k-mot">모션</span><span class="tag k-bgm">BGM: 로고 시그니처</span></td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- ============ 도입 ============ -->
+  <div class="stage">
+    <div class="stage-head"><span class="badge" style="background:var(--s1)">① 도입 · 훅</span>
+      <span class="stage-meta">문제제기 및 학습목표 인식 · 흥미 유발 훅 배치</span></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th class="cut">컷</th><th class="time">시간</th><th class="vis">화면 구성 · 비주얼</th><th class="script">나레이션 · 대본</th><th class="cap">자막 · 온스크린</th><th class="note">연출 · CG · BGM</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cut">HK-1</td><td class="time">0:08–0:35<br>(27s)</td>
+          <td class="vis">강사 없이 몽타주. 실제 채용공고 화면 스크롤 → “AI 활용 역량 우대”, “AI 역량검사 실시” 문구 하이라이트 → 뉴스 헤드라인 클립 빠른 컷.</td>
+          <td class="script">“밤을 새워 완성한 자기소개서. 그런데 그 글을 <b>가장 먼저 읽는 건 사람이 아니라 AI</b>일 수 있습니다. 채용의 문법이 바뀌고 있습니다.”</td>
+          <td class="cap"><span class="osd">“당신의 서류, AI가 먼저 읽는다”</span><br><span class="muted">키워드 하이라이트 애니메이션</span></td>
+          <td class="note"><span class="tag k-bgm">BGM: 긴장감 훅</span><span class="tag k-mot">키워드 모션</span><span class="tag k-broll">B-roll</span></td>
+        </tr>
+        <tr>
+          <td class="cut">HK-2</td><td class="time">0:35–1:10<br>(35s)</td>
+          <td class="vis">강사 바스트샷 등장(정면, 밝은 스튜디오). 우하단 로어서드로 강사 소개.</td>
+          <td class="script">“안녕하세요. AI 시대 취업 전략을 함께 준비할 OOO입니다. 최근 3년, 기업의 채용 절차에서 AI가 개입하는 단계가 빠르게 늘었습니다. 오늘은 이 변화의 정체와, 우리가 준비해야 할 것을 짚어보겠습니다.”</td>
+          <td class="cap"><span class="osd">OOO</span> <span class="muted">| 커리어 컨설턴트</span><br><span class="muted">로어서드(L/3)</span></td>
+          <td class="note"><span class="tag k-cg">로어서드 CG</span><span class="tag k-bgm">BGM: 밝게 전환</span></td>
+        </tr>
+        <tr>
+          <td class="cut">HK-3</td><td class="time">1:10–1:40<br>(30s)</td>
+          <td class="vis">강사 보이스오버 위로 질문 카드 3장이 순차 등장(모션 타이포). 배경 반투명 처리.</td>
+          <td class="script">“이 챕터가 끝나면 세 가지 질문에 답할 수 있게 됩니다. 첫째, AI 채용은 무엇이 다른가? 둘째, AI는 내 서류를 어떻게 읽는가? 셋째, 나는 무엇을 바꿔야 하는가?”</td>
+          <td class="cap"><span class="osd">Q1. 무엇이 다른가</span><br><span class="osd">Q2. 어떻게 읽는가</span><br><span class="osd">Q3. 무엇을 바꿀까</span></td>
+          <td class="note"><span class="tag k-mot">질문 카드 모션</span></td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- ============ 개념 ============ -->
+  <div class="stage">
+    <div class="stage-head"><span class="badge" style="background:var(--s2)">② 개념</span>
+      <span class="stage-meta">인포그래픽·텍스트 카드 활용 핵심 이론 요약 (전체의 약 30%)</span></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th class="cut">컷</th><th class="time">시간</th><th class="vis">화면 구성 · 비주얼</th><th class="script">나레이션 · 대본</th><th class="cap">자막 · 온스크린</th><th class="note">연출 · CG · BGM</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cut">CON-1</td><td class="time">1:40–2:30<br>(50s)</td>
+          <td class="vis">전면 인포그래픽. <b>전통 채용 vs AI 채용</b> 좌우 비교 다이어그램(서류→면접 단계별 아이콘). 강사 화면 우측 소형 PIP.</td>
+          <td class="script">“먼저 큰 그림입니다. 전통 채용은 사람이 모든 서류를 검토했습니다. 지금은 <b>지원서 접수·서류 선별·역량 검사·1차 면접</b>까지 상당 부분을 AI가 보조합니다. 핵심은 ‘빠르고 일관된 선별’입니다.”</td>
+          <td class="cap"><span class="osd">채용의 디지털 전환(DX)</span><br><span class="muted">전통 채용 ↔ AI 채용 비교</span></td>
+          <td class="note"><span class="tag k-cg">인포그래픽 CG</span><span class="tag k-bgm">BGM: 잔잔한 설명조</span></td>
+        </tr>
+        <tr>
+          <td class="cut">CON-2</td><td class="time">2:30–3:20<br>(50s)</td>
+          <td class="vis">애니메이션 시퀀스. 이력서 문서 → <b>ATS 파싱</b>(텍스트 분해) → 키워드 매칭 게이지 상승/하락 시각화.</td>
+          <td class="script">“가장 먼저 만나는 관문은 <b>AI 서류검수, 이른바 ATS</b>입니다. AI는 이력서를 이미지가 아니라 ‘텍스트 데이터’로 읽습니다. 직무 키워드, 경험의 구체성, 문서 구조를 기준으로 점수를 매기죠. 그래서 화려한 디자인보다 <b>읽히는 구조</b>가 중요합니다.”</td>
+          <td class="cap"><span class="osd">ATS = 지원자 추적 시스템</span><br><span class="muted">“AI는 텍스트로 읽는다”</span></td>
+          <td class="note"><span class="tag k-cg">파싱 애니메이션</span><span class="tag k-mot">게이지 모션</span></td>
+        </tr>
+        <tr>
+          <td class="cut">CON-3</td><td class="time">3:20–4:15<br>(55s)</td>
+          <td class="vis">텍스트 카드 3분할. <b>AI 역량검사 / 게임형 검사 / AI 영상면접</b> 각 유형 아이콘 + 한 줄 정의.</td>
+          <td class="script">“서류를 넘으면 두 번째 관문, <b>AI 역량검사</b>입니다. 인·적성을 데이터로 분석하는 검사, 판단력을 보는 게임형 검사, 그리고 표정·음성·답변을 분석하는 AI 영상면접까지. 유형마다 평가하는 역량이 다릅니다.”</td>
+          <td class="cap"><span class="osd">① AI 역량검사</span><br><span class="osd">② 게임형 검사</span><br><span class="osd">③ AI 영상면접</span></td>
+          <td class="note"><span class="tag k-cg">3분할 카드 CG</span></td>
+        </tr>
+        <tr>
+          <td class="cut">CON-4</td><td class="time">4:15–5:10<br>(55s)</td>
+          <td class="vis">강사 정면 + 우측 요약 리스트 팝업(체크 아이콘 3개 순차).</td>
+          <td class="script">“정리하면, 지원자가 대비할 지점은 세 가지입니다. 하나, <b>키워드 최적화</b>된 서류. 둘, <b>검사 유형별 사전 연습</b>. 셋, <b>카메라 앞 커뮤니케이션</b> 훈련. 이 세 가지가 오늘 시리즈 전체를 관통하는 축입니다.”</td>
+          <td class="cap"><span class="osd">대비 3원칙</span><br><span class="muted">키워드 · 유형연습 · 전달력</span></td>
+          <td class="note"><span class="tag k-mot">체크 리스트 모션</span></td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- ============ 사례 ============ -->
+  <div class="stage">
+    <div class="stage-head"><span class="badge" style="background:var(--s3)">③ 사례</span>
+      <span class="stage-meta">현업·현장 적용 사례 B-roll 활용 (전체의 약 10%)</span></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th class="cut">컷</th><th class="time">시간</th><th class="vis">화면 구성 · 비주얼</th><th class="script">나레이션 · 대본</th><th class="cap">자막 · 온스크린</th><th class="note">연출 · CG · BGM</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cut">CASE-1</td><td class="time">5:10–5:50<br>(40s)</td>
+          <td class="vis">현업 인사담당자 인터뷰 B-roll(반측면, 자막 인용). 사무실 배경.</td>
+          <td class="script"><span class="muted">[인터뷰 인용]</span> “저희는 하루 수백 건의 서류를 받습니다. AI 선별은 사람이 놓치기 쉬운 <b>직무 적합 키워드</b>를 일관되게 봐준다는 점에서 도움이 됩니다.” <span class="muted">— 브릿지 나레이션: “현장의 목소리를 들어보죠.”</span></td>
+          <td class="cap"><span class="osd">“키워드의 일관성이 관건”</span><br><span class="muted">인용 자막 · 출처 표기</span></td>
+          <td class="note"><span class="tag k-broll">인터뷰 B-roll</span><span class="tag k-bgm">BGM: 다큐톤</span></td>
+        </tr>
+        <tr>
+          <td class="cut">CASE-2</td><td class="time">5:50–6:40<br>(50s)</td>
+          <td class="vis">합격 사례 재현 컷. Before/After 이력서 화면(모자이크 처리) — 키워드 보강 전후 비교.</td>
+          <td class="script">“한 지원자의 사례입니다. 직무 경험은 충분했지만 서류에서 자꾸 탈락했죠. 원인은 단순했습니다. <b>직무 키워드가 문장 속에 흩어져</b> 있었던 겁니다. 경험을 키워드 중심으로 재배치하자, 서류 통과율이 눈에 띄게 올라갔습니다.”</td>
+          <td class="cap"><span class="osd">Before → After</span><br><span class="muted">“경험은 그대로, 표현만 바꿨다”</span></td>
+          <td class="note"><span class="tag k-cg">Before/After CG</span><span class="tag k-broll">재현 컷</span></td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- ============ 실습 ============ -->
+  <div class="stage">
+    <div class="stage-head"><span class="badge" style="background:var(--s4)">④ 실습</span>
+      <span class="stage-meta">학습 툴 실제 작동 화면 실연 및 가이드 제시</span></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th class="cut">컷</th><th class="time">시간</th><th class="vis">화면 구성 · 비주얼</th><th class="script">나레이션 · 대본</th><th class="cap">자막 · 온스크린</th><th class="note">연출 · CG · BGM</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cut">LAB-1</td><td class="time">6:40–7:45<br>(65s)</td>
+          <td class="vis"><b>화면 녹화(스크린캐스트)</b>. 워드/구글독스에서 이력서 문장을 키워드 중심으로 고치는 과정 단계별 실연. 커서·클릭 강조.</td>
+          <td class="script">“직접 해보겠습니다. ‘여러 업무를 담당했다’ 이 문장을, 채용공고의 <b>핵심 키워드를 그대로 반영</b>해 ‘데이터 기반 재고관리 및 발주 업무 수행’으로 바꿉니다. 포인트는 세 가지 — 공고 용어 사용, 숫자로 성과 표현, 한 줄 한 성과입니다.”</td>
+          <td class="cap"><span class="osd">STEP 1. 공고 키워드 반영</span><br><span class="osd">STEP 2. 성과를 숫자로</span></td>
+          <td class="note"><span class="tag k-rec">화면 녹화</span><span class="tag k-mot">클릭/커서 강조</span></td>
+        </tr>
+        <tr>
+          <td class="cut">LAB-2</td><td class="time">7:45–8:50<br>(65s)</td>
+          <td class="vis">화면 녹화. <b>무료 AI 점검 도구</b>에 이력서를 붙여넣고 키워드 매칭·가독성 점수를 확인하는 과정 실연. 결과 화면 하이라이트.</td>
+          <td class="script">“이번엔 내 서류를 AI 관점에서 점검합니다. 무료 도구에 이력서와 채용공고를 함께 넣으면, <b>매칭 키워드와 빠진 키워드</b>를 보여줍니다. 여기서 빠진 키워드 중 ‘내가 실제로 한 경험’만 골라 보강하세요. 없는 경험을 지어내는 건 금물입니다.”</td>
+          <td class="cap"><span class="osd">매칭 / 누락 키워드 확인</span><br><span class="muted">⚠ 경험 조작 금지</span></td>
+          <td class="note"><span class="tag k-rec">화면 녹화</span><span class="tag k-cg">결과 하이라이트</span></td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- ============ 정리 ============ -->
+  <div class="stage">
+    <div class="stage-head"><span class="badge" style="background:var(--s5)">⑤ 정리 · CTA</span>
+      <span class="stage-meta">요약정리 · 다음 차시 안내 · LMS 연계(CTA)</span></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th class="cut">컷</th><th class="time">시간</th><th class="vis">화면 구성 · 비주얼</th><th class="script">나레이션 · 대본</th><th class="cap">자막 · 온스크린</th><th class="note">연출 · CG · BGM</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cut">SUM-1</td><td class="time">8:50–9:20<br>(30s)</td>
+          <td class="vis">강사 정면 + 핵심 3줄 요약 모션 타이포 동시 등장.</td>
+          <td class="script">“오늘의 핵심입니다. 첫째, 채용은 AI가 서류·검사·면접을 보조하는 시대다. 둘째, AI는 텍스트와 키워드로 읽는다. 셋째, 대비는 키워드·유형연습·전달력, 이 셋이다.”</td>
+          <td class="cap"><span class="osd">① AI가 보조하는 채용</span><br><span class="osd">② 키워드로 읽힌다</span><br><span class="osd">③ 3원칙으로 대비</span></td>
+          <td class="note"><span class="tag k-mot">요약 모션</span><span class="tag k-bgm">BGM: 마무리 상승</span></td>
+        </tr>
+        <tr>
+          <td class="cut">SUM-2</td><td class="time">9:20–9:52<br>(32s)</td>
+          <td class="vis">다음 챕터 프리뷰 썸네일 + LMS 과제/퀴즈 안내 카드. QR/버튼 형태 CTA.</td>
+          <td class="script">“다음 챕터에서는 <b>직무탐색과 진로설계</b>를 다룹니다. 그 전에, LMS의 오늘 퀴즈와 ‘내 이력서 키워드 점검’ 과제를 꼭 완료해 주세요. 배운 걸 바로 적용하는 게 가장 빠른 성장입니다.”</td>
+          <td class="cap"><span class="osd">NEXT ▸ 직무탐색·진로설계</span><br><span class="osd">LMS 퀴즈 · 과제 제출</span></td>
+          <td class="note"><span class="tag k-cg">CTA 카드 CG</span><span class="tag k-mot">썸네일 모션</span></td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- ============ 아웃트로 ============ -->
+  <div class="stage">
+    <div class="stage-head"><span class="badge" style="background:var(--intro)">아웃트로</span>
+      <span class="stage-meta">공통 템플릿(5~10초) · 전 챕터 동일</span></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th class="cut">컷</th><th class="time">시간</th><th class="vis">화면 구성 · 비주얼</th><th class="script">나레이션 · 대본</th><th class="cap">자막 · 온스크린</th><th class="note">연출 · CG · BGM</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="cut">OUT-1</td><td class="time">9:52–10:00<br>(8s)</td>
+          <td class="vis">로고 아웃트로 모션 + 제작 크레딧 + LMS/기관 안내 슬레이트.</td>
+          <td class="script"><span class="muted">(나레이션 없음 — 시그니처 사운드)</span></td>
+          <td class="cap"><span class="osd">백석문화대학교</span><br><span class="muted">지역산업 맞춤형 직업교육 허브대학</span></td>
+          <td class="note"><span class="tag k-mot">아웃트로 모션</span><span class="tag k-bgm">BGM: 로고 시그니처</span></td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <section>
+    <h2><span class="bar"></span>제작 참고 · 세그먼트 전략</h2>
+    <div class="grid">
+      <div class="card"><div class="lab">자막 규격</div><div class="big">국문 수동 자막(SRT)</div><p>전편 적용. 성인학습·취약계층 고려 시 대형·고가독성 자막 옵션 병행.</p></div>
+      <div class="card"><div class="lab">썸네일</div><div class="big">모바일 썸네일 · PSD 소스</div><p>숏폼/LMS 유입용 썸네일 별도 제작(주제·챕터 표기).</p></div>
+      <div class="card"><div class="lab">세그먼트 적용</div><div class="big">재학생 취준형 중심</div><p>모바일 중심 편집·트렌디한 타이포. 청년 구직형은 도구 실습(LAB) 비중 확대 버전 파생 가능.</p></div>
+      <div class="card"><div class="lab">숏폼 파생</div><div class="big">티저 30~60초</div><p>HK-1(훅) + CON-2(ATS) + LAB 하이라이트를 세로형 1080×1920로 재가공.</p></div>
+    </div>
+    <div style="margin-top:14px" class="legend">
+      <span><b>범례</b></span>
+      <span><span class="tag k-broll">B-roll</span> 현장/인터뷰 영상</span>
+      <span><span class="tag k-rec">화면 녹화</span> 툴 실연</span>
+      <span><span class="tag k-cg">CG</span> 인포그래픽/그래픽</span>
+      <span><span class="tag k-mot">모션</span> 모션 타이포</span>
+      <span><span class="tag k-bgm">BGM</span> 배경음악</span>
+    </div>
+  </section>
+
+  <footer>
+    <ul class="note-list">
+      <li>본 스토리보드는 <b>샘플(프로토타입) 시연용</b> 초안입니다 — 보고서 「Ⅵ. 향후 추진일정 · 샘플 시연」 단계 산출물에 해당.</li>
+      <li>대본(나레이션)은 촬영 전 강사 확정 후 큐시트 리허설 단계에서 최종 확정합니다.</li>
+      <li>OOO(강사명), 무료 점검 도구명 등 <b>괄호/OOO 표기</b>는 실제 확정 정보로 교체가 필요합니다.</li>
+      <li>저작권: 삽입 폰트·BGM·스톡 소스는 라이선스 전수 확인 후 ‘저작권 권리대장’에 등재.</li>
+    </ul>
+    <p style="margin-top:10px">주제 1 · Ch.1 스토리보드 (v0.1 draft) · 지역산업 맞춤형 직업교육 허브대학 공통 직업기초역량 온라인 콘텐츠 개발(영상제작)</p>
+  </footer>
+
+</div>
